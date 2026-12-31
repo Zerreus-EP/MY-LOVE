@@ -23,8 +23,8 @@
       color-scheme: dark;
       --bg-void: #050406;
       --bg-jet: #070508;
-      --glass-card: rgba(24, 12, 16, 0.76);
-      --glass-pill: rgba(28, 14, 19, 0.84);
+      --glass-card: rgba(22, 11, 15, 0.88);
+      --glass-pill: rgba(26, 13, 18, 0.92);
       --wine: #9e1f36;
       --wine-bright: #d46a7e;
       --wine-deep: rgba(43, 12, 20, 0.94);
@@ -120,8 +120,8 @@
       object-fit: cover;
       object-position: center;
       user-select: none;
-      animation: silkDrift 13s ease-in-out infinite alternate;
-      will-change: transform, filter;
+      animation: silkDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
     .story-device[data-step="0"] .silk-layer { opacity: 0.92; transform: scale(1.02) translate3d(0, 0, 0); }
@@ -211,8 +211,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       transition: transform 0.2s ease, border-color 0.25s ease, opacity 0.25s ease;
     }
 
@@ -320,23 +318,47 @@
        ============================================================ */
     .watermark-2027 {
       position: absolute;
-      top: 72px;
+      top: 70px;
       left: 20px;
+      display: inline-flex;
+      align-items: center;
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: clamp(128px, 34vw, 152px);
-      line-height: 0.88;
+      font-size: clamp(124px, 33vw, 148px);
+      line-height: 1;
       letter-spacing: -0.04em;
-      color: rgba(233, 207, 160, 0.11);
+      color: rgba(233, 207, 160, 0.13);
       text-shadow: 0 0 0 rgba(248, 226, 156, 0);
       pointer-events: none;
       user-select: none;
       transform-origin: left center;
       transition:
-        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        text-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        text-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       animation: watermarkFloat 7s ease-in-out infinite;
+    }
+
+    .wm-digit-window {
+      display: inline-block;
+      height: 1em;
+      overflow: hidden;
+      vertical-align: top;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+
+    .wm-digit-reel {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0%);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wm-digit-reel span {
+      display: block;
+      height: 1em;
+      line-height: 1;
     }
 
     .watermark-2027.is-igniting {
@@ -349,6 +371,10 @@
         0 0 110px rgba(233, 207, 160, 0.45);
     }
 
+    .watermark-2027.is-igniting .wm-digit-reel {
+      transform: translateY(-50%);
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -357,8 +383,6 @@
       border-radius: 999px;
       background: var(--glass-pill);
       border: 1px solid rgba(180, 44, 68, 0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       width: fit-content;
     }
 
@@ -496,8 +520,6 @@
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
       padding: 18px 18px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
     }
 
     .glass-card.gold-border {
@@ -581,8 +603,6 @@
       color: inherit;
       font-family: inherit;
       cursor: pointer;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       transition:
         border-color 0.35s ease,
         background-color 0.35s ease,
@@ -827,8 +847,6 @@
       border: 1px solid rgba(233, 207, 160, 0.4);
       border-radius: 22px;
       padding: 22px 20px 20px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -969,8 +987,6 @@
       inset: 0;
       z-index: 80;
       background: rgba(5, 4, 6, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1004,8 +1020,6 @@
       border-radius: 20px;
       background: rgba(43, 12, 20, 0.9);
       border: 1px solid rgba(233, 207, 160, 0.56);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42),
         0 0 22px rgba(233, 207, 160, 0.14);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1192,8 +1206,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
@@ -1218,8 +1230,6 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       transition: transform 0.22s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
     }
 
@@ -1258,8 +1268,6 @@
       font-size: 12.5px;
       letter-spacing: 0.06em;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       transition: color 0.22s ease, border-color 0.22s ease;
     }
 
@@ -1452,8 +1460,6 @@
       font-size: 12px;
       letter-spacing: 0.04em;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -1476,9 +1482,9 @@
        KEYFRAMES
        ============================================================ */
     @keyframes silkDrift {
-      0% { transform: scale(1.03) translate3d(-1.8%, 1.2%, 0) rotate(-0.8deg); filter: hue-rotate(0deg) brightness(1); }
-      50% { transform: scale(1.08) translate3d(1.6%, -1.4%, 0) rotate(0.9deg); filter: hue-rotate(5deg) brightness(1.08); }
-      100% { transform: scale(1.05) translate3d(-0.8%, -0.6%, 0) rotate(-0.4deg); filter: hue-rotate(-4deg) brightness(1.03); }
+      0% { transform: scale(1.03) translate3d(-1.6%, 1%, 0); }
+      50% { transform: scale(1.07) translate3d(1.4%, -1.2%, 0); }
+      100% { transform: scale(1.04) translate3d(-0.6%, -0.5%, 0); }
     }
 
     @keyframes dotPulse {
@@ -1502,13 +1508,13 @@
     }
 
     @keyframes cardGlowPulse {
-      0%, 100% { box-shadow: 0 0 18px rgba(233, 207, 160, 0.16); }
-      50% { box-shadow: 0 0 28px rgba(248, 226, 156, 0.34); }
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(1.012); opacity: 1; }
     }
 
     @keyframes tilePulse {
-      0%, 100% { box-shadow: 0 0 10px rgba(233, 207, 160, 0.22); transform: scale(1); }
-      50% { box-shadow: 0 0 22px rgba(248, 226, 156, 0.52); transform: scale(1.05); }
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.06); opacity: 1; }
     }
 
     @keyframes cardSwap {
@@ -1538,7 +1544,7 @@
   <div class="app-shell">
     <main class="story-device" id="storyDevice" data-step="0">
       <div class="silk-layer" aria-hidden="true">
-        <img src="assets/seda-vino.png" alt="" class="silk-backdrop" />
+        <img src="assets/seda-vino.webp" alt="" class="silk-backdrop" decoding="async" />
       </div>
       <div class="backdrop-vignette" aria-hidden="true"></div>
       <canvas id="fxCanvas" aria-hidden="true"></canvas>
@@ -1570,7 +1576,7 @@
              PANTALLA 0: INICIO DINÁMICO (2027)
              ==================================================== -->
         <section class="chapter is-active" data-chapter="0" aria-label="Inicio Año Nuevo 2027">
-          <div class="watermark-2027" id="watermark2027" aria-hidden="true">2027</div>
+          <div class="watermark-2027" id="watermark2027" aria-hidden="true"><span>2</span><span>0</span><span>2</span><span class="wm-digit-window"><span class="wm-digit-reel"><span>6</span><span>7</span></span></span></div>
 
           <div class="anim-item d1">
             <div class="status-pill">
@@ -1616,7 +1622,7 @@
             <h2 class="chapter-heading anim-item d3">Siempre estás en mi mente.</h2>
 
             <p class="prose-text anim-item d3">
-              Ya se nos va este año y he logrado muchas cosas por las que le doy gracias al Señor, pero una de las mayores bendiciones que tuve fue haberte conocido. Aunque llevamos pocos meses y el día a día a veces nos deja sin tiempo, quiero volverte a recordar miles de veces —cada vez que sea posible— que <strong>nunca dudes de que siempre estás en mi mente y en mi corazón</strong>, tal como lo hemos hablado.
+              Ya se nos va este año y he logrado muchas cosas por las que le doy gracias al Señor, pero una de las mayores bendiciones que tuve fue haberte conocido. Aunque llevamos pocos meses y el día a día a veces nos deja sin tiempo, quiero volverte a recordar miles de veces, cada vez que sea posible, que <strong>nunca dudes de que siempre estás en mi mente y en mi corazón</strong>, tal como lo hemos hablado.
             </p>
 
             <p class="impact-callout anim-item d4">
@@ -1797,7 +1803,7 @@
           <div class="chapter-body-stack" style="gap: 14px;">
             <!-- Foto de nosotros -->
             <div class="photo-keepsake anim-item d2" id="photoKeepsake" role="button" tabindex="0" aria-label="Ver foto completa">
-              <img src="assets/nosotros.jpeg" alt="Foto de Anadalai Eunice y Eddier" />
+              <img src="assets/nosotros.jpeg" alt="Foto de Anadalai Eunice y Eddier" decoding="async" />
               <div class="photo-caption">
                 <span>Nosotros &nbsp;·&nbsp; 2026 → 2027</span>
                 <span class="photo-zoom-hint">Toca para ver completa</span>
@@ -1910,7 +1916,7 @@
       {
         num: "01",
         title: "Otra forma de ver la fe",
-        html: "Aunque nuestra manera de vivir la fe no sea igual —la mía es más personal y la tuya más entregada—, contigo descubrí una cara distinta de creer. Antes solo había visto formas duras o corrosivas de vivir la cristiandad, pero a través de ti conocí una perspectiva mucho más sana y real. Aunque por motivos personales no pienso entregarme por completo a la religión, contigo sí me siento abierto a <strong>aceptar, respetar y valorar ese terreno de tu fe</strong>.",
+        html: "Aunque nuestra manera de vivir la fe no sea igual (la mía es más personal y la tuya más entregada), contigo descubrí una cara distinta de creer. Antes solo había visto formas duras o corrosivas de vivir la cristiandad, pero a través de ti conocí una perspectiva mucho más sana y real. Aunque por motivos personales no pienso entregarme por completo a la religión, contigo sí me siento abierto a <strong>aceptar, respetar y valorar ese terreno de tu fe</strong>.",
       },
       {
         num: "02",
@@ -1920,12 +1926,12 @@
       {
         num: "03",
         title: "Una conexión que solo pasa contigo",
-        html: "Es impresionante cómo el cuerpo reconoce a la persona correcta antes que las palabras. Lo que me pasa contigo —cuando se me eriza la piel, cuando me sonrojo o siento esa paz apenas escucho tu voz— no me pasa así con nadie más; es algo <strong>exclusivamente tuyo</strong>. No sé si es intuición o simplemente el corazón sabiendo dónde pertenece, pero es una conexión que no cambiaría por nada.",
+        html: "Es impresionante cómo el cuerpo reconoce a la persona correcta antes que las palabras. Lo que me pasa contigo, cuando se me eriza la piel, cuando me sonrojo o siento esa paz apenas escucho tu voz, no me pasa así con nadie más; es algo <strong>exclusivamente tuyo</strong>. No sé si es intuición o simplemente el corazón sabiendo dónde pertenece, pero es una conexión que no cambiaría por nada.",
       },
       {
         num: "04",
         title: "De sobrepensar y analizar, a intuir y aprender",
-        html: "Al principio solía sobrepensar detalles pequeños —si algo no te había gustado o si te notaba un poco distinta—. Aunque a veces todavía me ronda alguna idea, ya no es nada como antes: tus palabras, tu calma y tus gestos han ido apagando ese ruido. Y aunque sigo siendo alguien que observa todo, contigo analizar dejó de ser duda y se convirtió en <strong>el gusto de aprender algo nuevo de ti cada día</strong> mientras seguimos avanzando juntos.",
+        html: "Al principio solía sobrepensar detalles pequeños, como si algo no te había gustado o si te notaba un poco distinta. Aunque a veces todavía me ronda alguna idea, ya no es nada como antes: tus palabras, tu calma y tus gestos han ido apagando ese ruido. Y aunque sigo siendo alguien que observa todo, contigo analizar dejó de ser duda y se convirtió en <strong>el gusto de aprender algo nuevo de ti cada día</strong> mientras seguimos avanzando juntos.",
       },
       {
         num: "05",
@@ -1935,12 +1941,12 @@
       {
         num: "06",
         title: "Mi oración por ti",
-        html: "Irónicamente me has hecho mejorar en muchas cosas, y aunque te soy sincero y todavía tengo algunos miedos que iremos hablando con calma, quiero que sepas algo que me da un poco de pena decir en voz alta: desde hace tiempo tengo mi propia oración, donde pido por mi familia, por mí y por las espinas del camino… y <strong>en esa oración también pido por ti y por tu familia</strong>. Ya te incluía incluso antes de que me aconsejaras orar para soltar las cosas —aunque a mi cabeza todavía le cueste un poquito.",
+        html: "Irónicamente me has hecho mejorar en muchas cosas, y aunque te soy sincero y todavía tengo algunos miedos que iremos hablando con calma, quiero que sepas algo que me da un poco de pena decir en voz alta: desde hace tiempo tengo mi propia oración, donde pido por mi familia, por mí y por las espinas del camino… y <strong>en esa oración también pido por ti y por tu familia</strong>. Ya te incluía incluso antes de que me aconsejaras orar para soltar las cosas, aunque a mi cabeza todavía le cueste un poquito.",
       },
       {
         num: "07",
         title: "No tienes que ser fuerte todo el tiempo",
-        html: "Quiero aprender a acompañarte también en los días cansados o sensibles, para que sepas que conmigo puedes bajar la guardia y descansar. Sé que tienes a tu familia y a tus amigos, pero conmigo siempre tienes un oído y un hombro seguros —aunque, siendo sincero y en modo chistoso, prefiero mil veces hacerlo en persona, porque ya sabes que casi no soy de chat y por mensaje todo se puede malinterpretar—. Y recuerda algo: <strong>no tienes que ocultar tus problemas para no preocuparme</strong>. Si me preocupo cuando estás mal, acéptalo como algo bueno para los dos: significa que de verdad me importas.",
+        html: "Quiero aprender a acompañarte también en los días cansados o sensibles, para que sepas que conmigo puedes bajar la guardia y descansar. Sé que tienes a tu familia y a tus amigos, pero conmigo siempre tienes un oído y un hombro seguros. Aunque, siendo sincero (en modo chistoso), prefiero mil veces hacerlo en persona, porque ya sabes que casi no soy de chat y por mensaje todo se puede malinterpretar. Y recuerda algo: <strong>no tienes que ocultar tus problemas para no preocuparme</strong>. Si me preocupo cuando estás mal, acéptalo como algo bueno para los dos: significa que de verdad me importas.",
       },
     ];
 
@@ -1979,7 +1985,7 @@
     let cap3MaxUnlocked = 1; // 01 abierto, 02 listo para tocar
 
     // ============================================================
-    // MOTOR DE AUDIO: MÚSICA DE PIANO + SONIDOS DE BOTONES (WEB AUDIO)
+    // MOTOR DE AUDIO: MÚSICA DE PIANO + EXCLUSIVIDAD PARA NOTA DE VOZ
     // ============================================================
     const bgMusic = document.getElementById("bgMusic");
     const musicToggle = document.getElementById("musicToggle");
@@ -1991,80 +1997,6 @@
     let musicStarted = false;
     let pausedByVoice = false;
     let fadeInterval = null;
-    let audioCtx = null;
-
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    // Sintetiza una nota suave tipo piano eléctrico/acústico cálido
-    function playPianoTone(freq, duration = 0.45, volume = 0.08, delaySec = 0) {
-      if (userMuted) return;
-      if (typeof voiceAudio !== "undefined" && voiceAudio && !voiceAudio.paused) return;
-      const ctxA = getAudioCtx();
-      if (!ctxA) return;
-
-      const now = ctxA.currentTime + delaySec;
-      const osc1 = ctxA.createOscillator();
-      const osc2 = ctxA.createOscillator();
-      const gain = ctxA.createGain();
-      const filter = ctxA.createBiquadFilter();
-
-      osc1.type = "triangle";
-      osc2.type = "sine";
-      osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1900, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + duration);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.014);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      const osc2Gain = ctxA.createGain();
-      osc2Gain.gain.setValueAtTime(0.22, now);
-
-      osc1.connect(filter);
-      osc2.connect(osc2Gain);
-      osc2Gain.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctxA.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + duration + 0.05);
-      osc2.stop(now + duration + 0.05);
-    }
-
-    const sfx = {
-      tap: () => playPianoTone(329.63, 0.24, 0.055), // E4 suave
-      back: () => playPianoTone(261.63, 0.22, 0.048), // C4 suave
-      locked: () => playPianoTone(164.81, 0.16, 0.04), // E3 discreto
-      card: (idx) => {
-        const notes = [329.63, 392.0, 493.88]; // E4, G4, B4
-        playPianoTone(notes[idx % notes.length], 0.52, 0.075);
-      },
-      tile: (idx) => {
-        // Escala cálida ascendente de 7 notas (Do mayor / pentatónica luminosa)
-        const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 493.88, 523.25];
-        playPianoTone(scale[idx % scale.length], 0.55, 0.075);
-      },
-      ignite: () => {
-        [261.63, 329.63, 392.0, 523.25].forEach((f, i) => playPianoTone(f, 0.75, 0.065, i * 0.085));
-      },
-      finaleChord: () => {
-        [261.63, 329.63, 392.0, 493.88, 587.33].forEach((f, i) => playPianoTone(f, 1.35, 0.06, i * 0.055));
-      },
-    };
 
     function fadeMusicTo(targetVol, durationMs = 700, onDone) {
       if (fadeInterval) clearInterval(fadeInterval);
@@ -2139,7 +2071,6 @@
     musicToggle.addEventListener("click", () => {
       // Si todavía no había arrancado en móvil, el primer toque la enciende en vez de silenciarla
       if (!userMuted && bgMusic.paused && !(typeof voiceAudio !== "undefined" && voiceAudio && !voiceAudio.paused)) {
-        sfx.tap();
         startBgMusic();
         return;
       }
@@ -2152,7 +2083,6 @@
           updateMusicButtonUI();
         });
       } else {
-        sfx.tap();
         if (typeof voiceAudio !== "undefined" && voiceAudio && !voiceAudio.paused) {
           pausedByVoice = true;
           updateMusicButtonUI();
@@ -2181,12 +2111,10 @@
 
     function openCap2Card(idx) {
       if (idx > cap2MaxUnlocked) {
-        sfx.locked();
         nudgeElement(cap2Cards[cap2MaxUnlocked]);
         return;
       }
 
-      sfx.card(idx);
       const card = cap2Cards[idx];
       const devRect = device.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
@@ -2251,11 +2179,9 @@
 
     cap2NextBtn.addEventListener("click", () => {
       if (cap2ReadCount < 3) {
-        sfx.locked();
         nudgeElement(cap2Cards[cap2MaxUnlocked]);
         return;
       }
-      sfx.tap();
       goToStep(3);
     });
 
@@ -2314,7 +2240,6 @@
       }
 
       if (withBurst) {
-        sfx.tile(idx);
         const devRect = device.getBoundingClientRect();
         const tileRect = numTiles[idx].getBoundingClientRect();
         launchGoldBurst(
@@ -2335,7 +2260,6 @@
     numTiles.forEach((tile, idx) => {
       tile.addEventListener("click", () => {
         if (idx > cap3MaxUnlocked) {
-          sfx.locked();
           nudgeElement(numTiles[cap3MaxUnlocked]);
           return;
         }
@@ -2352,12 +2276,10 @@
 
     cap3NextBtn.addEventListener("click", () => {
       if (cap3ReadSet.size < LESSONS.length) {
-        sfx.locked();
         const nextUnread = findNextUnreadLesson();
         if (nextUnread !== -1) nudgeElement(numTiles[nextUnread]);
         return;
       }
-      sfx.tap();
       goToStep(4);
     });
 
@@ -2378,7 +2300,6 @@
       if (isIgniting || currentStep !== 0) return;
       isIgniting = true;
       startBgMusic();
-      sfx.ignite();
       watermark2027.classList.add("is-igniting");
 
       const devRect = device.getBoundingClientRect();
@@ -2387,9 +2308,10 @@
       const startX = wmRect.left - devRect.left;
       const width = wmRect.width;
 
-      launchGoldBurst(startX + width * 0.22, relY, 18);
-      setTimeout(() => launchGoldBurst(startX + width * 0.52, relY, 22), 110);
-      setTimeout(() => launchGoldBurst(startX + width * 0.82, relY, 20), 210);
+      // Estallido dorado al girar 2026 -> 2027
+      setTimeout(() => launchGoldBurst(startX + width * 0.84, relY, 22), 260);
+      setTimeout(() => launchGoldBurst(startX + width * 0.50, relY, 24), 420);
+      setTimeout(() => launchGoldBurst(startX + width * 0.22, relY, 18), 540);
 
       setTimeout(() => {
         goToStep(1, true);
@@ -2397,7 +2319,7 @@
           watermark2027.classList.remove("is-igniting");
           isIgniting = false;
         }, 420);
-      }, 680);
+      }, 1020);
     }
 
     function goToStep(nextStep, skipIgnite = false) {
@@ -2410,7 +2332,6 @@
           if (currentStep !== 2) {
             goToStep(2, true);
           } else {
-            sfx.locked();
             nudgeElement(cap2Cards[cap2MaxUnlocked]);
           }
           return;
@@ -2419,7 +2340,6 @@
           if (currentStep !== 3) {
             goToStep(3, true);
           } else {
-            sfx.locked();
             const nextUnread = findNextUnreadLesson();
             if (nextUnread !== -1) nudgeElement(numTiles[nextUnread]);
           }
@@ -2469,24 +2389,10 @@
     }
 
     startExperienceBtn.addEventListener("click", igniteAndStart);
-    document.querySelectorAll("[data-next]").forEach((btn) => btn.addEventListener("click", () => {
-      sfx.tap();
-      goToStep(currentStep + 1);
-    }));
-    document.querySelectorAll("[data-prev]").forEach((btn) => btn.addEventListener("click", () => {
-      sfx.back();
-      goToStep(currentStep - 1);
-    }));
-    document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => {
-      const target = Number(btn.dataset.goto);
-      if (target < currentStep) sfx.back();
-      else sfx.tap();
-      goToStep(target);
-    }));
-    postscriptCard.addEventListener("click", () => {
-      sfx.ignite();
-      launchCelebration();
-    });
+    document.querySelectorAll("[data-next]").forEach((btn) => btn.addEventListener("click", () => goToStep(currentStep + 1)));
+    document.querySelectorAll("[data-prev]").forEach((btn) => btn.addEventListener("click", () => goToStep(currentStep - 1)));
+    document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => goToStep(Number(btn.dataset.goto))));
+    postscriptCard.addEventListener("click", launchCelebration);
 
     // ============================================================
     // REPRODUCTOR INTERACTIVO DE NOTA DE VOZ + LIGHTBOX DE FOTO
@@ -2622,7 +2528,7 @@
 
     function resizeFinaleCanvas() {
       const rect = finaleStage.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       finaleCanvas.width = rect.width * dpr;
       finaleCanvas.height = rect.height * dpr;
       fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2712,16 +2618,14 @@
         finalePill.textContent = "2026  →  2027";
       }, 650));
 
-      // 2. Justo al caer el 7: ¡acorde dorado + fuegos artificiales + mensaje final!
+      // 2. Justo al caer el 7: ¡fuegos artificiales + mensaje final!
       finaleTimerIds.push(setTimeout(() => {
-        sfx.finaleChord();
         finaleStage.classList.add("is-celebrating");
         runFireworkShow();
       }, 1250));
     }
 
     function closeFinaleAndReset() {
-      sfx.back();
       finaleActive = false;
       finaleTimerIds.forEach(clearTimeout);
       finaleTimerIds = [];
@@ -2735,13 +2639,9 @@
       goToStep(0);
     }
 
-    finishBtn.addEventListener("click", () => {
-      sfx.tap();
-      openFinale();
-    });
+    finishBtn.addEventListener("click", openFinale);
     moreFireworksBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      sfx.ignite();
       runFireworkShow();
     });
     closeFinaleBtn.addEventListener("click", (e) => {
@@ -2779,21 +2679,24 @@
     }, { passive: true });
 
     // ============================================================
-    // CANVAS: SEDA ROJO VINO FLUIDA + POLVO DORADO + FUEGOS ARTIFICIALES
+    // CANVAS OPTIMIZADO: SEDA ROJO VINO FLUIDA + POLVO DORADO
     // ============================================================
     const canvas = document.getElementById("fxCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let dust = [];
     let sparks = [];
     let silkTime = 0;
+    let canvasW = 390;
+    let canvasH = 844;
+    let cachedGradients = [];
 
     const COLORS = [
-      [233, 207, 160], // oro champán
-      [249, 245, 246], // perla luminosa
-      [212, 106, 126], // rubí rosado suave
-      [158, 31, 54],   // rojo vino burdeos
+      [233, 207, 160],
+      [249, 245, 246],
+      [212, 106, 126],
+      [158, 31, 54],
     ];
 
     const GOLD_COLORS = [
@@ -2803,31 +2706,45 @@
     ];
 
     const SILK_RIBBONS = [
-      { yRatio: 0.70, amp: 34, freq: 0.0095, speed: 0.011, width: 32, color: [148, 24, 48], alpha: 0.17, phase: 0.0 },
-      { yRatio: 0.73, amp: 42, freq: 0.0080, speed: 0.0085, width: 22, color: [178, 42, 66], alpha: 0.15, phase: 1.4 },
-      { yRatio: 0.75, amp: 26, freq: 0.0120, speed: 0.014, width: 12, color: [212, 106, 126], alpha: 0.13, phase: 2.7 },
-      { yRatio: 0.72, amp: 38, freq: 0.0090, speed: 0.010, width: 3, color: [233, 207, 160], alpha: 0.18, phase: 0.9 },
-      { yRatio: 0.77, amp: 30, freq: 0.0105, speed: 0.007, width: 2, color: [204, 82, 104], alpha: 0.2, phase: 3.8 },
+      { yRatio: 0.70, amp: 32, freq: 0.0095, speed: 0.011, width: 26, color: [152, 26, 50], alpha: 0.2, phase: 0.0 },
+      { yRatio: 0.74, amp: 38, freq: 0.0080, speed: 0.0085, width: 16, color: [192, 54, 78], alpha: 0.16, phase: 1.5 },
+      { yRatio: 0.72, amp: 34, freq: 0.0092, speed: 0.010, width: 2.5, color: [233, 207, 160], alpha: 0.22, phase: 0.9 },
     ];
+
+    function buildSilkGradients() {
+      cachedGradients = SILK_RIBBONS.map((rib) => {
+        const baseY = canvasH * rib.yRatio;
+        const grad = ctx.createLinearGradient(0, baseY - 60, canvasW, baseY + 80);
+        const [r, g, b] = rib.color;
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+        grad.addColorStop(0.25, `rgba(${r}, ${g}, ${b}, ${rib.alpha})`);
+        grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(rib.alpha * 1.25).toFixed(3)})`);
+        grad.addColorStop(0.85, `rgba(${r}, ${g}, ${b}, ${(rib.alpha * 0.8).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        return grad;
+      });
+    }
 
     function resizeCanvas() {
       const rect = device.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasW = rect.width;
+      canvasH = rect.height;
+      // DPR=1 para seda ambiental suave: 4x más rápido en GPU móvil
+      canvas.width = Math.round(canvasW);
+      canvas.height = Math.round(canvasH);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      buildSilkGradients();
     }
 
     function initDust() {
-      const rect = device.getBoundingClientRect();
-      dust = Array.from({ length: 30 }, () => {
+      dust = Array.from({ length: 18 }, () => {
         const color = COLORS[Math.floor(Math.random() * COLORS.length)];
         return {
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          r: Math.random() * 1.5 + 0.45,
-          vy: -(Math.random() * 0.22 + 0.06),
-          vx: (Math.random() - 0.5) * 0.12,
+          x: Math.random() * canvasW,
+          y: Math.random() * canvasH,
+          r: Math.random() * 1.5 + 0.5,
+          vy: -(Math.random() * 0.2 + 0.06),
+          vx: (Math.random() - 0.5) * 0.1,
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.02 + 0.008,
           color,
@@ -2835,7 +2752,7 @@
       });
     }
 
-    function launchGoldBurst(cx, cy, count = 20) {
+    function launchGoldBurst(cx, cy, count = 16) {
       if (prefersReducedMotion) return;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
@@ -2846,19 +2763,19 @@
           y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 0.55,
-          r: Math.random() * 2.2 + 0.9,
+          r: Math.random() * 2.1 + 0.9,
           life: 1,
-          decay: Math.random() * 0.015 + 0.013,
+          decay: Math.random() * 0.017 + 0.015,
           color,
         });
       }
     }
 
-    function launchBurst(cx, cy, count = 26) {
+    function launchBurst(cx, cy, count = 20) {
       if (prefersReducedMotion) return;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const speed = Math.random() * 3.4 + 1.1;
+        const speed = Math.random() * 3.3 + 1.1;
         const color = COLORS[Math.floor(Math.random() * COLORS.length)];
         sparks.push({
           x: cx,
@@ -2867,7 +2784,7 @@
           vy: Math.sin(angle) * speed - 0.65,
           r: Math.random() * 2 + 0.85,
           life: 1,
-          decay: Math.random() * 0.016 + 0.014,
+          decay: Math.random() * 0.018 + 0.015,
           color,
         });
       }
@@ -2875,45 +2792,37 @@
 
     function launchCelebration() {
       if (prefersReducedMotion) return;
-      const rect = device.getBoundingClientRect();
-      launchBurst(rect.width * 0.28, rect.height * 0.28, 30);
-      setTimeout(() => launchBurst(rect.width * 0.74, rect.height * 0.22, 30), 230);
-      setTimeout(() => launchBurst(rect.width * 0.5, rect.height * 0.42, 36), 470);
+      launchBurst(canvasW * 0.28, canvasH * 0.28, 22);
+      setTimeout(() => launchBurst(canvasW * 0.74, canvasH * 0.22, 22), 230);
+      setTimeout(() => launchBurst(canvasW * 0.5, canvasH * 0.42, 26), 470);
     }
 
-    function drawSilkWaves(w, h) {
+    function drawSilkWaves() {
       silkTime += 1;
-      const stepIntensity = currentStep === 0 ? 1 : currentStep === 4 ? 0.76 : 0.48;
+      const stepIntensity = currentStep === 0 ? 1 : currentStep === 4 ? 0.75 : 0.48;
+      const slope = canvasH * 0.15;
 
       ctx.save();
-      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = stepIntensity;
+      ctx.lineCap = "round";
 
-      for (const rib of SILK_RIBBONS) {
+      for (let i = 0; i < SILK_RIBBONS.length; i++) {
+        const rib = SILK_RIBBONS[i];
         const t = silkTime * rib.speed + rib.phase;
-        const baseY = h * rib.yRatio;
-        const slope = h * 0.15;
+        const baseY = canvasH * rib.yRatio;
 
         ctx.beginPath();
-        for (let x = -20; x <= w + 20; x += 14) {
-          const progress = x / w;
+        for (let x = -20; x <= canvasW + 24; x += 26) {
+          const progress = x / canvasW;
           const wave1 = Math.sin(x * rib.freq + t) * rib.amp;
-          const wave2 = Math.cos(x * rib.freq * 0.55 - t * 0.7) * (rib.amp * 0.42);
+          const wave2 = Math.cos(x * rib.freq * 0.55 - t * 0.7) * (rib.amp * 0.4);
           const y = baseY + slope * (progress - 0.45) + wave1 + wave2;
           if (x === -20) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
 
-        const grad = ctx.createLinearGradient(0, baseY - 60, w, baseY + 80);
-        const a = rib.alpha * stepIntensity;
-        grad.addColorStop(0, `rgba(${rib.color[0]}, ${rib.color[1]}, ${rib.color[2]}, 0)`);
-        grad.addColorStop(0.22, `rgba(${rib.color[0]}, ${rib.color[1]}, ${rib.color[2]}, ${a.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(${rib.color[0]}, ${rib.color[1]}, ${rib.color[2]}, ${(a * 1.25).toFixed(3)})`);
-        grad.addColorStop(0.85, `rgba(${rib.color[0]}, ${rib.color[1]}, ${rib.color[2]}, ${(a * 0.85).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${rib.color[0]}, ${rib.color[1]}, ${rib.color[2]}, 0)`);
-
-        ctx.strokeStyle = grad;
+        ctx.strokeStyle = cachedGradients[i];
         ctx.lineWidth = rib.width;
-        ctx.lineCap = "round";
         ctx.stroke();
       }
 
@@ -2921,40 +2830,44 @@
     }
 
     function animate() {
-      const rect = device.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
+      requestAnimationFrame(animate);
+      // Pausar render si la pestaña está oculta o si el Gran Final cubre la pantalla
+      if (document.hidden || finaleActive) return;
 
-      drawSilkWaves(rect.width, rect.height);
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      drawSilkWaves();
 
-      for (const p of dust) {
+      for (let i = 0; i < dust.length; i++) {
+        const p = dust[i];
         p.y += p.vy;
         p.x += p.vx;
         p.phase += p.speed;
         if (p.y < -10) {
-          p.y = rect.height + 10;
-          p.x = Math.random() * rect.width;
+          p.y = canvasH + 10;
+          p.x = Math.random() * canvasW;
         }
-        const alpha = 0.14 + 0.4 * (0.5 + 0.5 * Math.sin(p.phase));
+        const alpha = 0.16 + 0.38 * (0.5 + 0.5 * Math.sin(p.phase));
+        ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${alpha.toFixed(3)})`;
         ctx.fill();
       }
 
-      sparks = sparks.filter((s) => s.life > 0.02);
-      for (const s of sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.04;
-        s.vx *= 0.985;
-        s.life -= s.decay;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.color[0]}, ${s.color[1]}, ${s.color[2]}, ${Math.max(s.life, 0).toFixed(3)})`;
-        ctx.fill();
+      if (sparks.length > 0) {
+        sparks = sparks.filter((s) => s.life > 0.03);
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.04;
+          s.vx *= 0.985;
+          s.life -= s.decay;
+          ctx.fillStyle = `rgba(${s.color[0]}, ${s.color[1]}, ${s.color[2]}, ${Math.max(s.life, 0).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-
-      requestAnimationFrame(animate);
     }
 
     if (!prefersReducedMotion) {
